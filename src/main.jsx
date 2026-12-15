@@ -50,7 +50,7 @@ function App() {
         {!pdf && latex && <button onClick={() => window.print()}>In / lưu PDF từ bản xem</button>}
         {pdf && <a href={pdf} download="de-thi.pdf">Tải PDF về</a>}
       </header>
-      <p role="status">{status}</p>
+      <Status text={status} />
       <main>
         <textarea ref={box} aria-label="Mã LaTeX" spellCheck="false" value={latex} onChange={(e) => edit(e.target.value)}
           placeholder="Tải ảnh đề lên (chọn nhiều trang theo thứ tự), hoặc dán mã LaTeX vào đây." />

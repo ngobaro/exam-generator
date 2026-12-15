@@ -60,7 +60,7 @@ export function Variant({ box }) {
         </label>
         <label><input type="checkbox" checked={answers} onChange={(e) => setAnswers(e.target.checked)} /> Kèm đáp án và lời giải</label>
         <button className="key" onClick={create} disabled={status === 'AI đang soạn…'}>Tạo</button>
-        <p role="status">{status}</p>
+        <Status text={status} />
         {result && (
           <>
             <textarea aria-label="Đề mới" rows="6" value={result.de} onChange={(e) => setResult({ ...result, de: e.target.value })} />

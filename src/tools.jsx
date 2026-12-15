@@ -99,7 +99,7 @@ export function Figure({ box }) {
         </label>
         <label>Ảnh hình gốc (nếu có) <input type="file" accept="image/*" onChange={(e) => setImage(e.target.files[0])} /></label>
         <button className="key" onClick={draw}>Vẽ</button>
-        <p role="status">{status}</p>
+        <Status text={status} />
         {tikz && <textarea aria-label="Mã TikZ" rows="6" value={tikz} onChange={(e) => setTikz(e.target.value)} />}
         {tikz && <Sheet className="sheet mini" latex={tikz} />}
         <div>

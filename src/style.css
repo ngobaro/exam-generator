@@ -38,3 +38,11 @@ dialog iframe { height:260px; }
 dialog textarea, dialog .sheet { width:100%; }
 .drawing { text-align:center; margin:8px 0; } .drawing svg { max-width:100%; height:auto; overflow:visible; }
 .text:hover, .formula:hover { background:#fff3bf; cursor:pointer; } .text:focus { background:#fff3bf; outline:2px solid var(--board); cursor:text; }
+.busy { padding:6px 20px; } .busy small { display:block; margin-top:4px; }
+.busy-row { display:flex; gap:10px; align-items:center; }
+.spinner { width:18px; height:18px; border:3px solid #b8c9c1; border-top-color:var(--board); border-radius:50%; animation:spin .8s linear infinite; }
+.bar { height:4px; margin-top:6px; background:#cfdcd5; overflow:hidden; position:relative; }
+.bar i { position:absolute; top:0; height:100%; width:30%; background:var(--board); animation:slide 1.2s ease-in-out infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes slide { from { left:-30%; } to { left:100%; } }
+@media (prefers-reduced-motion: reduce) { .spinner, .bar i { animation-duration:3s; } }
