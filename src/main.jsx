@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Toolbar, Figure } from './tools';
 import { createRoot } from 'react-dom/client';
 import { api } from './api';
+import { Status } from './status';
 import { Variant } from './variant';
 import { Sheet } from './sheet';
 import 'katex/dist/katex.min.css';
@@ -34,7 +35,7 @@ function App() {
     run('AI đang đọc đề…', '/api/extract', { body }, async (r) => edit((await r.json()).latex));
   }
 
-  const build = () => run('Đang xuất PDF… lần đầu có thể mất vài phút.', '/api/compile',
+  const build = () => run('Đang xuất PDF…', '/api/compile',
     { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ latex }) },
     async (r) => { URL.revokeObjectURL(pdf); setPdf(URL.createObjectURL(await r.blob())); });
 

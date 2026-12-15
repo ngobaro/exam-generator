@@ -4,6 +4,7 @@ import { figures, preview, writeText } from './preview';
 import { Toolbar } from './tools';
 
 const cache = new Map();
+const failed = new Set();
 
 export function Sheet({ latex, className = 'sheet', onChange }) {
   const [, redraw] = useState(0);
@@ -13,12 +14,16 @@ export function Sheet({ latex, className = 'sheet', onChange }) {
 
   useEffect(() => {
     const timer = setTimeout(async () => {
-      for (const code of figures(latex).filter((c) => !cache.has(c))) {
+      for (const code of figures(latex).filter((c) => !cache.has(c) || failed.has(c))) {
         try {
           const r = await fetch(api('/api/svg'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tikz: code }) });
-          cache.set(code, (await r.json()).svg ?? 'Mã hình bị lỗi, hãy sửa hoặc vẽ lại.');
-        } catch {
-          cache.set(code, 'Chưa vẽ được: backend chưa chạy.');
+          const data = await r.json().catch(() => ({}));
+          if (!r.ok || !data.svg) throw new Error(data.message || 'Mã hình bị lỗi, hãy sửa hoặc vẽ lại.');
+          cache.set(code, data.svg);
+          failed.delete(code);
+        } catch (e) {
+          failed.add(code); // hình lỗi sẽ được vẽ lại ở lần sửa kế tiếp, không giữ lỗi mãi
+          cache.set(code, e instanceof TypeError ? 'Chưa vẽ được: backend chưa chạy.' : String(e.message).replace(/&/g, '&amp;').replace(/</g, '&lt;'));
         }
         redraw((n) => n + 1);
       }
