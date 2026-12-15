@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Toolbar, Figure } from './tools';
 import { createRoot } from 'react-dom/client';
+import { api } from './api';
 import { Variant } from './variant';
 import { Sheet } from './sheet';
 import 'katex/dist/katex.min.css';
@@ -18,7 +19,7 @@ function App() {
   async function run(message, url, options, done) {
     setBusy(true); setStatus(message);
     try {
-      const r = await fetch(url, { method: 'POST', ...options });
+      const r = await fetch(api(url), { method: 'POST', ...options });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || 'Backend chưa chạy.');
       await done(r);
       setStatus('Xong.');

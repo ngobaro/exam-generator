@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { api } from './api';
 import { figures, preview, writeText } from './preview';
 import { Toolbar } from './tools';
 
@@ -14,7 +15,7 @@ export function Sheet({ latex, className = 'sheet', onChange }) {
     const timer = setTimeout(async () => {
       for (const code of figures(latex).filter((c) => !cache.has(c))) {
         try {
-          const r = await fetch('/api/svg', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tikz: code }) });
+          const r = await fetch(api('/api/svg'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tikz: code }) });
           cache.set(code, (await r.json()).svg ?? 'Mã hình bị lỗi, hãy sửa hoặc vẽ lại.');
         } catch {
           cache.set(code, 'Chưa vẽ được: backend chưa chạy.');

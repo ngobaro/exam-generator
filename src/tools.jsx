@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { api } from './api';
 import { Sheet } from './sheet';
 
 // «...» là chữ mẫu để người dùng thay
@@ -40,7 +41,7 @@ export function Toolbar({ box, mathOnly }) {
 }
 
 export const post = async (url, options) => {
-  const r = await fetch(url, { method: 'POST', ...options });
+  const r = await fetch(api(url), { method: 'POST', ...options });
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || 'Backend chưa chạy.');
   return r;
 };
