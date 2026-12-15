@@ -1,0 +1,2 @@
+{"name":"frontend","private":true,"type":"module","scripts":{"dev":"vite"},
+"dependencies":{"katex":"^0.16","react":"^19","react-dom":"^19"},"devDependencies":{"vite":"^6"}}
